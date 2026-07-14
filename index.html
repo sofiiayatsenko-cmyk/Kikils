@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loan App</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#ffe7ef;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+min-height:100vh;
+padding:25px 20px;
+}
+
+.container{
+width:100%;
+max-width:390px;
+}
+
+/* ---------------- CARDS ---------------- */
+
+.cards{
+display:flex;
+overflow-x:auto;
+gap:15px;
+scroll-snap-type:x mandatory;
+scrollbar-width:none;
+padding-bottom:10px;
+}
+
+.cards::-webkit-scrollbar{
+display:none;
+}
+
+.card{
+
+flex:0 0 100%;
+height:220px;
+
+position:relative;
+
+border-radius:28px;
+
+overflow:hidden;
+
+scroll-snap-align:center;
+
+background:linear-gradient(135deg,#ff7ab7,#ffb4d3);
+
+box-shadow:
+0 15px 35px rgba(255,100,160,.35),
+inset 0 1px 2px rgba(255,255,255,.5);
+
+}
+
+/* декоративные круги */
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,.12);
+}
+
+.one{
+width:220px;
+height:220px;
+right:-70px;
+top:-70px;
+}
+
+.two{
+width:170px;
+height:170px;
+left:-50px;
+bottom:-60px;
+}
+
+/* золотой чип */
+
+.chip{
+position:absolute;
+
+top:30px;
+left:25px;
+
+width:55px;
+height:40px;
+
+border-radius:8px;
+
+background:linear-gradient(#ffe893,#d8a62f);
+
+box-shadow:0 4px 8px rgba(0,0,0,.2);
+}
+
+.chip::before{
+content:"";
+position:absolute;
+left:18px;
+width:2px;
+height:100%;
+background:rgba(0,0,0,.18);
+}
+
+.chip::after{
+content:"";
+position:absolute;
+top:15px;
+width:100%;
+height:2px;
+background:rgba(0,0,0,.18);
+}
+
+/* волны */
+
+.wave{
+position:absolute;
+right:30px;
+top:30px;
+
+width:90px;
+height:90px;
+
+border-radius:50%;
+border:2px solid rgba(255,255,255,.15);
+}
+
+.wave::before{
+content:"";
+position:absolute;
+inset:14px;
+border-radius:50%;
+border:2px solid rgba(255,255,255,.15);
+}
+
+.wave::after{
+content:"";
+position:absolute;
+inset:28px;
+border-radius:50%;
+border:2px solid rgba(255,255,255,.15);
+}
+
+/* номер */
+
+.number{
+position:absolute;
+left:25px;
+bottom:42px;
+
+color:white;
+
+font-size:24px;
+font-weight:500;
+
+letter-spacing:4px;
+}
+
+/* ---------------- SLIDERS ---------------- */
+
+.section{
+margin-top:28px;
+}
+
+label{
+display:flex;
+justify-content:space-between;
+font-weight:600;
+color:#555;
+margin-bottom:10px;
+}
+
+input[type=range]{
+
+width:100%;
+
+appearance:none;
+
+height:8px;
+
+border-radius:20px;
+
+background:#ffc5da;
+
+outline:none;
+
+}
+
+input[type=range]::-webkit-slider-thumb{
+
+appearance:none;
+
+width:24px;
+
+height:24px;
+
+border-radius:50%;
+
+background:#ff5d99;
+
+cursor:pointer;
+
+}
+
+/* ---------------- BUTTON ---------------- */
+
+.check{
+
+margin-top:45px;
+
+display:flex;
+
+justify-content:center;
+
+}
+
+button{
+
+width:72px;
+
+height:72px;
+
+border:none;
+
+border-radius:50%;
+
+background:white;
+
+font-size:34px;
+
+color:#ff5d99;
+
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+cursor:pointer;
+
+}
+
+button:active{
+
+transform:scale(.92);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="cards">
+
+<div class="card">
+
+<div class="circle one"></div>
+<div class="circle two"></div>
+
+<div class="chip"></div>
+
+<div class="wave"></div>
+
+<div class="number">
+**** **** **** 2458
+</div>
+
+</div>
+
+<div class="card" style="background:linear-gradient(135deg,#ff6db0,#ff9dc8);">
+
+<div class="circle one"></div>
+<div class="circle two"></div>
+
+<div class="chip"></div>
+
+<div class="wave"></div>
+
+<div class="number">
+**** **** **** 8127
+</div>
+
+</div>
+
+<div class="card" style="background:linear-gradient(135deg,#ff95c8,#ff6ea7);">
+
+<div class="circle one"></div>
+<div class="circle two"></div>
+
+<div class="chip"></div>
+
+<div class="wave"></div>
+
+<div class="number">
+**** **** **** 5309
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<label>
+
+<span>Amount</span>
+
+<span id="amountValue">5000</span>
+
+</label>
+
+<input id="amount" type="range" min="1000" max="10000" value="5000">
+
+</div>
+
+<div class="section">
+
+<label>
+
+<span>Term (months)</span>
+
+<span id="termValue">12</span>
+
+</label>
+
+<input id="term" type="range" min="3" max="36" value="12">
+
+</div>
+
+<div class="check">
+
+<button id="done">✓</button>
+
+</div>
+
+</div>
+
+<script>
+
+const amount=document.getElementById("amount");
+const term=document.getElementById("term");
+
+amount.oninput=()=>{
+document.getElementById("amountValue").innerHTML=amount.value;
+}
+
+term.oninput=()=>{
+document.getElementById("termValue").innerHTML=term.value;
+}
+
+document.getElementById("done").onclick=()=>{
+
+confetti({
+particleCount:180,
+spread:120,
+origin:{y:0.6}
+});
+
+setTimeout(()=>{
+
+confetti({
+particleCount:120,
+angle:60,
+spread:70,
+origin:{x:0}
+});
+
+confetti({
+particleCount:120,
+angle:120,
+spread:70,
+origin:{x:1}
+});
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
